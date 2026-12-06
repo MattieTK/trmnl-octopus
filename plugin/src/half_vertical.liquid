@@ -29,8 +29,10 @@
     </div>
   </div>
   <span class="label label--small lg:label--base">Cheapest {{ stats.min.price }}p at {{ stats.min.time }} · peak {{ stats.max.price }}p · until {{ window.until }}</span>
-  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden w--full h--56 flex-none", plot_h: 380, ts: 34, pid: "agile-hv-x", hatch: false, labels: false, now: false -%}
-  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block w--full h--96 flex-none", plot_h: 980, ts: 44, pid: "agile-hv-xp", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden lg:1bit:hidden w--full h--56 flex-none", plot_h: 380, ts: 34, pid: "agile-hv-x", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:1bit:block lg:portrait:1bit:hidden w--full h--56 flex-none", plot_h: 380, ts: 34, pid: "agile-hv-x-1bit", hatch: true, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block lg:portrait:1bit:hidden w--full h--96 flex-none", plot_h: 980, ts: 44, pid: "agile-hv-xp", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:1bit:block w--full h--96 flex-none", plot_h: 980, ts: 44, pid: "agile-hv-xp-1bit", hatch: true, labels: false, now: false -%}
   {%- if windows.size > 0 -%}
   {%- for w in windows limit: 2 -%}
   <div class="flex flex--col flex--left lg:w--full">
