@@ -18,8 +18,10 @@
     <span class="value value--xlarge value--tnums">{{ now.price }}p</span>
     <span class="label label--small lg:label--base">{{ now.vs_reference_pct | abs }}% {% if now.vs_reference_pct < 0 %}below{% else %}above{% endif %} {{ reference.short }}</span>
   </div>
-  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden w--full h--28 flex-none", plot_h: 160, ts: 34, pid: "agile-q-x", hatch: false, labels: false, now: false -%}
-  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block w--full h--64 flex-none", plot_h: 620, ts: 44, pid: "agile-q-xp", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden lg:1bit:hidden w--full h--28 flex-none", plot_h: 160, ts: 34, pid: "agile-q-x", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:1bit:block lg:portrait:1bit:hidden w--full h--28 flex-none", plot_h: 160, ts: 34, pid: "agile-q-x-1bit", hatch: true, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block lg:portrait:1bit:hidden w--full h--64 flex-none", plot_h: 620, ts: 44, pid: "agile-q-xp", hatch: false, labels: false, now: false -%}
+  {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:1bit:block w--full h--64 flex-none", plot_h: 620, ts: 44, pid: "agile-q-xp-1bit", hatch: true, labels: false, now: false -%}
   {%- assign w = windows[0] -%}
   {%- if w and w.available -%}
   <span class="label label--small lg:label--base">{{ name_1 }}: {{ w.day }} {{ w.start }}–{{ w.end }} · {{ w.average }}p</span>

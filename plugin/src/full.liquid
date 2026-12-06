@@ -97,8 +97,10 @@
       <span class="{{ chart_label }}">dark bars below {{ reference.short }} · light bars above</span>
     </div>
     {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "block lg:hidden w--full h--36 flex-none", plot_h: 84, ts: 20, pid: "agile-full", hatch: true, labels: true, now: true -%}
-    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden w--full h--96 flex-none", plot_h: 250, ts: 20, pid: "agile-full-x", hatch: false, labels: true, now: true -%}
-    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block w--full h--72 flex-none", plot_h: 230, ts: 28, pid: "agile-full-xp", hatch: false, labels: true, now: true -%}
+    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:block lg:portrait:hidden lg:1bit:hidden w--full h--96 flex-none", plot_h: 250, ts: 20, pid: "agile-full-x", hatch: false, labels: true, now: true -%}
+    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:1bit:block lg:portrait:1bit:hidden w--full h--96 flex-none", plot_h: 250, ts: 20, pid: "agile-full-x-1bit", hatch: true, labels: true, now: true -%}
+    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:block lg:portrait:1bit:hidden w--full h--72 flex-none", plot_h: 230, ts: 28, pid: "agile-full-xp", hatch: false, labels: true, now: true -%}
+    {%- render "agile_chart", slots: slots, windows: windows, chart: chart, reference: reference, slot_count: window.slot_count, names: appliance_names, cls: "hidden lg:portrait:1bit:block w--full h--72 flex-none", plot_h: 230, ts: 28, pid: "agile-full-xp-1bit", hatch: true, labels: true, now: true -%}
   </div>
 
   {%- comment -%} Best times: side by side, stacked in portrait on TRMNL X {%- endcomment -%}
