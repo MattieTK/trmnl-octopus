@@ -20,6 +20,9 @@ pnpm dev           # http://localhost:8787/trmnl?region=C
 pnpm deploy
 ```
 
+The Worker is built and deployed with the Cloudflare CLI (`cf`), configured in
+`cloudflare.config.ts`. `pnpm dev` runs Vite with the Cloudflare plugin.
+
 `GET /trmnl?region=C&durations=2,3` returns the plugin payload. `region` is
 the DNO letter (A–P, no I or O). `durations` is a comma-separated list of
 appliance run lengths in hours (default `2,3`). Add `at=<ISO timestamp>` to
@@ -35,7 +38,7 @@ The TRMNL plugin lives in `plugin/`. Preview it locally with the trmnlp
 Docker image while the Worker runs on port 8787:
 
 ```sh
-pnpm dev --ip 0.0.0.0
+pnpm dev --host 0.0.0.0
 cd plugin
 docker run --rm --pull always -p 4567:4567 \
   --add-host=host.docker.internal:host-gateway \
