@@ -110,10 +110,10 @@
     <div class="flex flex--col flex--left gap--xsmall p--2 rounded--medium bg--gray-75">
       <span class="label label--small lg:label--base">{{ appliance_names[forloop.index0] }} · {{ w.hours }}h</span>
       {%- if w.available -%}
-      <span class="value value--base value--tnums">{{ w.day }} {{ w.start }}–{{ w.end }}</span>
+      <span class="value value--small lg:value--base value--tnums">{{ w.day }} {{ w.start }}–{{ w.end }}</span>
       <span class="label label--small lg:label--base">average {{ w.average }}p · {{ w.vs_reference_pct | abs }}% {% if w.vs_reference_pct < 0 %}below{% else %}above{% endif %} {{ reference.short }}</span>
       {%- else -%}
-      <span class="value value--base">Not enough prices yet</span>
+      <span class="value value--small lg:value--base">Not enough prices yet</span>
       <span class="label label--small lg:label--base">check again after 16:00</span>
       {%- endif -%}
     </div>

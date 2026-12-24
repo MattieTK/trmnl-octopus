@@ -42,9 +42,12 @@ docker run --rm --pull always -p 4567:4567 \
   -v "$(pwd):/plugin" trmnl/trmnlp serve
 ```
 
-`plugin/.trmnlp.yml` points the polling URL at the local Worker and can pin
-the preview time with `at=`. Change `dev_query` there to see the morning,
-evening or pending states.
+`plugin/.trmnlp.yml` points the polling URL at the local Worker. To pin a
+preview time, make a temporary copy of the `plugin/` directory and append
+`&at=2026-09-08T08:05:00Z` (morning) or `&at=2026-09-08T16:35:00Z`
+(evening) to `polling_url` in the copy's `src/settings.yml`. Use the same
+Docker preview command from that copy. Choose a date for which rates are
+available; do not push the temporary settings to TRMNL.
 
 Push to your TRMNL account with `trmnlp push` (after `trmnlp login`), or
 zip `plugin/src/*` and import it as a private plugin.
